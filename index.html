@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudflow Dashboard(frontend design)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle-container">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon"></i>
+            <span class="toggle-text">Dark Mode</span>
+        </button>
+    </div>
+
+    <!-- Student Name Header -->
+    <h2 class="student-name">Okorie Elvis Izunna GOU/U24/CSC/1390</h2>
+
+    <!--  FEATURES SECTION  -->
+    <section class="features-section">
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="logo">CLOUDFLOW</div>
+            <div class="nav-links">
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#">Docs</a>
+                <a href="#">Login</a>
+                <a href="#" class="btn-primary">Get Started</a>
+            </div>
+        </nav>
+
+        <!-- Section Header -->
+        <div class="section-header">
+            <h3>PRODUCT FEATURES</h3>
+            <p>Build a your mean feature and a SaaS product</p>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="features-grid">
+
+            <!-- Feature Card 1: Fast Integration -->
+            <div class="feature-card">
+                <div class="icon"><i class="fa-solid fa-rocket"></i></div>
+                <div class="feature-content">
+                    <h4>FAST INTEGRATION</h4>
+                    <p>Fast integration protocol and integrates and passwpurs.</p>
+                </div>
+            </div>
+
+            <!-- Feature Card 2: Data Analytics -->
+            <div class="feature-card">
+                <div class="icon"><i class="fa-solid fa-chart-simple"></i></div>
+                <div class="feature-content">
+                    <h4>DATA ANALYTICS</h4>
+                    <p>Analytze chartis of data analytics and statementze analysis.</p>
+                </div>
+            </div>
+
+            <!-- Feature Card 3: Team Collaboration -->
+            <div class="feature-card">
+                <div class="icon"><i class="fa-solid fa-users"></i></div>
+                <div class="feature-content">
+                    <h4>TEAM COLLABORATION</h4>
+                    <p>Collabsr team errors and team collaborar-growp product.</p>
+                </div>
+            </div>
+
+            <!-- Feature Card 4: Scalable Infrastructure -->
+            <div class="feature-card">
+                <div class="icon"><i class="fa-solid fa-database"></i></div>
+                <div class="feature-content">
+                    <h4>SCALABLE INFRA</h4>
+                    <p>Scalable yours allara and un database to shrepport simections.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!--  PRICING SECTION  -->
+    <section class="pricing-section">
+
+        <!-- Section Header -->
+        <div class="section-header dark-text">
+            <h3>PRICING PLANS</h3>
+        </div>
+
+        <!-- Pricing Grid -->
+        <div class="pricing-grid">
+
+            <!-- Pricing Card 1: Basic -->
+            <div class="pricing-card">
+                <h4>BASIC</h4>
+                <div class="price">
+                    <span>$</span>19<span>/mo</span>
+                </div>
+                <a href="#" class="details-link">Details</a>
+                <ul>
+                    <li>199/ms features</li>
+                    <li>Manual invalurers</li>
+                    <li>Customer emplaring</li>
+                    <li>Scalable features</li>
+                </ul>
+                <button class="btn-outline">Choose Basic</button>
+            </div>
+
+            <!-- Pricing Card 2: Pro (Best Value) -->
+            <div class="pricing-card pro-card">
+                <div class="badge">BEST VALUE</div>
+                <div class="pro-content">
+                    <h4>PRO</h4>
+                    <div class="price">
+                        <span>$</span>49<span>/mo</span>
+                    </div>
+                    <a href="#" class="details-link">Details</a>
+                    <ul>
+                        <li>100/m+ features</li>
+                        <li>Manual Producers</li>
+                        <li>Customer emplaring</li>
+                        <li>Scalable features</li>
+                    </ul>
+                    <button class="btn-solid">CHOOSE PRO</button>
+                </div>
+            </div>
+
+            <!-- Pricing Card 3: Enterprise -->
+            <div class="pricing-card">
+                <h4>ENTERPRISE</h4>
+                <div class="price">
+                    <span>$</span>99<span>/mo</span>
+                </div>
+                <a href="#" class="details-link">Details</a>
+                <ul>
+                    <li>$99m+ features</li>
+                    <li>Manual invaturers</li>
+                    <li>Customer emplacing</li>
+                    <li>Scalable features</li>
+                </ul>
+                <button class="btn-outline">Choose Enterprise</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+        const toggleText = document.querySelector('.toggle-text');
+        const toggleIcon = themeToggle.querySelector('i');
+
+        // Check for saved theme preference or default to 'light'
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        htmlElement.setAttribute('data-theme', currentTheme);
+        updateToggleButton(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = htmlElement.getAttribute('data-theme');
+            const newTheme = theme === 'light' ? 'dark' : 'light';
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateToggleButton(newTheme);
+        });
+
+        function updateToggleButton(theme) {
+            if (theme === 'dark') {
+                toggleIcon.classList.remove('fa-moon');
+                toggleIcon.classList.add('fa-sun');
+                toggleText.textContent = 'Light Mode';
+            } else {
+                toggleIcon.classList.remove('fa-sun');
+                toggleIcon.classList.add('fa-moon');
+                toggleText.textContent = 'Dark Mode';
+            }
+        }
+    </script>
+</body>
+
+</html>
